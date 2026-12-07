@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an all-time GitHub contribution streak SVG for the profile README."""
+"""Generate the polished all-time GitHub contribution card for the profile README."""
 
 import json
 import os
