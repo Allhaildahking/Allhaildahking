@@ -22,7 +22,6 @@ query ContributionHistory($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(
       from: $from
       to: $to
-      includePrivateContributions: true
     ) {
       contributionCalendar {
         weeks {
