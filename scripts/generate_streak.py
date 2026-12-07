@@ -128,28 +128,28 @@ def render_svg(created_at, today, current, total, longest):
     panels = []
     for (label, value, unit), center in zip(values, centers):
         panels.append(
-            f'<text x="{center}" y="83" text-anchor="middle" class="label">{escape(label)}</text>'
-            f'<text x="{center}" y="151" text-anchor="middle" class="value">{value:,}</text>'
-            f'<text x="{center}" y="181" text-anchor="middle" class="unit">{escape(unit)}</text>'
+            f'<text x="{center}" y="105" text-anchor="middle" class="label">{escape(label)}</text>'
+            f'<text x="{center}" y="185" text-anchor="middle" class="value">{value:,}</text>'
+            f'<text x="{center}" y="220" text-anchor="middle" class="unit">{escape(unit)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="GitHub contribution statistics: current streak {current} days, all-time contributions {total}, longest streak {longest} days">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-label="GitHub contribution statistics: current streak {current} days, all-time contributions {total}, longest streak {longest} days">
   <defs>
     <style>
-      .label {{ fill: #c6a36a; font-family: Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; }}
-      .value {{ fill: #f5f0e6; font-family: Arial, sans-serif; font-size: 54px; font-weight: 700; }}
-      .unit {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1px; }}
+      .label {{ fill: #c6a36a; font-family: Arial, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 2px; }}
+      .value {{ fill: #f5f0e6; font-family: Arial, sans-serif; font-size: 68px; font-weight: 700; }}
+      .unit {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 1px; }}
     </style>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#e4c17a"/>
       <stop offset="100%" stop-color="#a98243"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="998" height="248" rx="16" fill="#090909" stroke="#3a3020" stroke-width="2"/>
-  <path d="M333 45 V198 M666 45 V198" stroke="#342b1d" stroke-width="1"/>
-  <path d="M35 218 H965" stroke="#342b1d" stroke-width="1"/>
+  <rect x="1" y="1" width="998" height="318" rx="16" fill="#090909" stroke="#3a3020" stroke-width="2"/>
+  <path d="M333 55 V245 M666 55 V245" stroke="#342b1d" stroke-width="1"/>
+  <path d="M35 265 H965" stroke="#342b1d" stroke-width="1"/>
   {''.join(panels)}
-  <text x="35" y="235" fill="#8f8a80" font-family="Arial, sans-serif" font-size="11">SINCE {created_at.isoformat()}</text>
+  <text x="35" y="292" fill="#8f8a80" font-family="Arial, sans-serif" font-size="11">SINCE {created_at.isoformat()}</text>
   <text x="965" y="235" text-anchor="end" fill="#8f8a80" font-family="Arial, sans-serif" font-size="11">UPDATED {today.isoformat()}</text>
   <rect x="35" y="32" width="52" height="3" rx="1.5" fill="url(#gold)"/>
 </svg>
