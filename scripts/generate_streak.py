@@ -135,6 +135,11 @@ def render_svg(created_at, today, current, total, longest):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="GitHub contribution statistics: current streak {current} days, all-time contributions {total}, longest streak {longest} days">
   <defs>
+    <style>
+      .label {{ fill: #c6a36a; font-family: Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; }}
+      .value {{ fill: #f5f0e6; font-family: Arial, sans-serif; font-size: 54px; font-weight: 700; }}
+      .unit {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 1px; }}
+    </style>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#e4c17a"/>
       <stop offset="100%" stop-color="#a98243"/>
