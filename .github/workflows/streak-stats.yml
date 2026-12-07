@@ -44,5 +44,6 @@ jobs:
             echo "No streak-stat changes to commit."
           else
             git commit -m "chore: update contribution streak stats [skip ci]"
+            git pull --rebase origin main
             git push
           fi
