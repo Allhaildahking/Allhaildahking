@@ -36,7 +36,7 @@ I work across backend systems, APIs, interfaces, and automation. I learn by buil
 ## GitHub overview
 
 <div align="center">
-  <img src="./profile/streak-stats.svg" width="95%" alt="GitHub contribution statistics: current streak, all-time contributions, and longest streak" />
+  <img src="./profile/streak-stats.svg" width="100%" alt="GitHub contribution statistics: current streak, all-time contributions, and longest streak" />
 </div>
 
 
