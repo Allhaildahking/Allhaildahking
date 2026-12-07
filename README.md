@@ -7,16 +7,16 @@
 <div align="center">
   <h1>ALLHAILDAHKING</h1>
   <p><strong>Software Developer · AI Systems · Product Builder</strong></p>
-  <img src="https://readme-typing-svg.demolab.com?font=DM+Mono&weight=500&size=14&pause=1500&color=C6A36A&center=true&vCenter=true&width=520&lines=BUILDING+AI+SYSTEMS;TURNING+IDEAS+INTO+TOOLS;LEARNING+BY+BUILDING" alt="Building AI systems · Turning ideas into tools · Learning by building" />
+  <img src="https://readme-typing-svg.demolab.com?font=DM+Mono&weight=500&size=14&pause=1500&color=8A744B&center=true&vCenter=true&width=520&lines=BUILDING+AI+SYSTEMS;TURNING+IDEAS+INTO+TOOLS;LEARNING+BY+BUILDING" alt="Building AI systems · Turning ideas into tools · Learning by building" />
   <p>Building useful software, exploring AI, and learning by shipping real projects.</p>
   <p>
-    <a href="https://github.com/Allhaildahking"><img src="https://cdn.simpleicons.org/github/ffffff" width="22" height="22" alt="GitHub" /></a>
+    <a href="https://github.com/Allhaildahking"><img src="https://cdn.simpleicons.org/github/8A744B" width="22" height="22" alt="GitHub" /></a>
     &nbsp;&nbsp;
-    <a href="https://x.com/allhaildahking"><img src="https://cdn.simpleicons.org/x/ffffff" width="22" height="22" alt="X" /></a>
+    <a href="https://x.com/allhaildahking"><img src="https://cdn.simpleicons.org/x/8A744B" width="22" height="22" alt="X" /></a>
     &nbsp;&nbsp;
-    <a href="mailto:destinygrowrich@gmail.com"><img src="https://cdn.simpleicons.org/gmail/C6A36A" width="22" height="22" alt="Email" /></a>
+    <a href="mailto:destinygrowrich@gmail.com"><img src="https://cdn.simpleicons.org/gmail/8A744B" width="22" height="22" alt="Email" /></a>
     &nbsp;&nbsp;
-    <a href="https://allhaildahking.github.io/portfolio/"><img src="https://cdn.simpleicons.org/googlechrome/ffffff" width="22" height="22" alt="Portfolio" /></a>
+    <a href="https://allhaildahking.github.io/portfolio/"><img src="https://cdn.simpleicons.org/googlechrome/8A744B" width="22" height="22" alt="Portfolio" /></a>
   </p>
 </div>
 
@@ -44,22 +44,22 @@ I prefer learning by making things: testing ideas, solving real problems, and im
 
 **Languages**
 
-![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=3776AB)
-![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=3178C6)
+![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=8A744B)
+![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=8A744B)
+![TypeScript](https://img.shields.io/badge/TypeScript-161b22?style=for-the-badge&logo=typescript&logoColor=8A744B)
 
 **Backend & data**
 
-![FastAPI](https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=009688)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=4169E1)
-![SQLite](https://img.shields.io/badge/SQLite-161b22?style=for-the-badge&logo=sqlite&logoColor=003B57)
+![FastAPI](https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=8A744B)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=8A744B)
+![SQLite](https://img.shields.io/badge/SQLite-161b22?style=for-the-badge&logo=sqlite&logoColor=8A744B)
 
 **Frontend & tools**
 
-![React](https://img.shields.io/badge/React-161b22?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-161b22?style=for-the-badge&logo=nextdotjs&logoColor=ffffff)
-![Git](https://img.shields.io/badge/Git-161b22?style=for-the-badge&logo=git&logoColor=F05032)
-![Linux](https://img.shields.io/badge/Linux-161b22?style=for-the-badge&logo=linux&logoColor=FCC624)
+![React](https://img.shields.io/badge/React-161b22?style=for-the-badge&logo=react&logoColor=8A744B)
+![Next.js](https://img.shields.io/badge/Next.js-161b22?style=for-the-badge&logo=nextdotjs&logoColor=8A744B)
+![Git](https://img.shields.io/badge/Git-161b22?style=for-the-badge&logo=git&logoColor=8A744B)
+![Linux](https://img.shields.io/badge/Linux-161b22?style=for-the-badge&logo=linux&logoColor=8A744B)
 
 </div>
 
