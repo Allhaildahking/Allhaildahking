@@ -2,7 +2,7 @@ name: Update contribution streak
 
 on:
   schedule:
-    - cron: "27 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -43,7 +43,16 @@ jobs:
           if git diff --cached --quiet; then
             echo "No streak-stat changes to commit."
           else
-            git commit -m "chore: update contribution streak stats [skip ci]"
             git pull --rebase origin main
-            git push
+            git commit -m "chore: update contribution streak stats [skip ci]"
+            for attempt in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; rebasing on latest main."
+              git pull --rebase origin main
+              sleep 2
+            done
+            echo "Unable to push updated streak card after 3 attempts."
+            exit 1
           fi
