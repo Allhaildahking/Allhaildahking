@@ -71,31 +71,31 @@ The **Streak Commits** figure counts commits made during the current uninterrupt
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Allhaildahking/M.A.R.S">M.A.R.S.</a></h3>
-      <p>A modular AI assistant exploring reasoning, memory, research, task planning, and permissioned tools.</p>
+      <p>A development-stage AI assistant with web and voice interfaces, hosted-model support, permission-checked tools, read-only research, conversation continuity, and approval-gated task-plan drafting.</p>
       <sub>AI SYSTEMS · PYTHON · FASTAPI</sub>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Allhaildahking/Trade-Oracle">Trade Oracle</a></h3>
-      <p>A Forex market-intelligence engine for structured, auditable analysis. No broker execution.</p>
+      <p>A Python Forex analysis engine combining multi-timeframe price action, market structure, liquidity, fundamental context, deterministic validation, and risk checks. No broker execution.</p>
       <sub>MARKET ANALYSIS · PYTHON</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Allhaildahking/Market-Radar-">Market Radar</a></h3>
-      <p>A market-news pipeline that tracks sources, filters duplicate stories, classifies headlines, and sends Telegram alerts.</p>
+      <p>A financial-market monitoring workspace for news, macro events, selected crypto activity, source health, and optional Telegram alerts. Coverage depends on upstream sources.</p>
       <sub>NEWS INTELLIGENCE · AUTOMATION</sub>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Allhaildahking/LoreLab">LoreLab</a></h3>
-      <p>An AI-assisted research and production workflow for history-focused storytelling.</p>
+      <p>An AI-assisted history-content research and production workflow in active MVP development; its target workflow is being implemented incrementally.</p>
       <sub>AI · RESEARCH · STORYTELLING</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Allhaildahking/BabelLive">BabelLive</a></h3>
-      <p>An early-stage project exploring real-time AI speech translation for live broadcasts.</p>
+      <p>An early-stage English-to-Spanish live-broadcast translation project at architecture and MVP-planning stage; the 2–5 second latency is a design target, not a verified result.</p>
       <sub>AI · SPEECH · TRANSLATION</sub>
     </td>
     <td width="50%" valign="top">
@@ -108,8 +108,9 @@ The **Streak Commits** figure counts commits made during the current uninterrupt
 
 ## Current focus
 
-- Building M.A.R.S. into a dependable modular AI assistant
-- Improving Market Radar's source coverage and real-time delivery
+- Advancing M.A.R.S.'s web, voice, research, and permission boundaries
+- Improving Market Radar's source coverage, data integrity, and alert delivery
+- Developing AI Council, a multi-model collaboration workspace
 - Strengthening Python, TypeScript, backend, and AI engineering skills
 
 ## Open to
