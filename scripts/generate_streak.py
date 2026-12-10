@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the polished all-time GitHub contribution card for the profile README."""
+"""Generate the all-time GitHub contribution card for the profile README."""
 
 import json
 import os
@@ -15,14 +15,11 @@ LOGIN = os.environ.get("GITHUB_USER", "Allhaildahking")
 TOKEN = os.environ["GITHUB_TOKEN"]
 OUTPUT = Path("profile/streak-stats.svg")
 
-QUERY = """
+HISTORY_QUERY = """
 query ContributionHistory($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     createdAt
-    contributionsCollection(
-      from: $from
-      to: $to
-    ) {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         weeks {
           contributionDays {
@@ -36,10 +33,20 @@ query ContributionHistory($login: String!, $from: DateTime!, $to: DateTime!) {
 }
 """
 
+COMMIT_TOTAL_QUERY = """
+query StreakCommitTotal($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+    }
+  }
+}
+"""
 
-def graphql(from_day: date, to_day: date) -> dict:
+
+def graphql(query: str, from_day: date, to_day: date) -> dict:
     payload = {
-        "query": QUERY,
+        "query": query,
         "variables": {
             "login": LOGIN,
             "from": f"{from_day.isoformat()}T00:00:00Z",
@@ -73,14 +80,14 @@ def graphql(from_day: date, to_day: date) -> dict:
 
 def collect_history():
     today = datetime.now(timezone.utc).date()
-    first = graphql(today, today)
+    first = graphql(HISTORY_QUERY, today, today)
     created_at = datetime.fromisoformat(first["createdAt"].replace("Z", "+00:00")).date()
     days = {}
     cursor = created_at
 
     while cursor <= today:
         end = min(cursor + timedelta(days=364), today)
-        user = graphql(cursor, end)
+        user = graphql(HISTORY_QUERY, cursor, end)
         calendar = user["contributionsCollection"]["contributionCalendar"]
         for week in calendar["weeks"]:
             for item in week["contributionDays"]:
@@ -107,24 +114,36 @@ def calculate(days, today):
             run = 0
         previous = day
 
+    # Match the familiar streak convention: today if active, otherwise
+    # yesterday remains the current streak anchor until today's UTC day ends.
     anchor = today if today in active else today - timedelta(days=1)
     current = 0
+    streak_start = None
     if anchor in active:
         cursor = anchor
         while cursor in active:
             current += 1
+            streak_start = cursor
             cursor -= timedelta(days=1)
 
-    return current, total, longest
+    return current, total, longest, streak_start, anchor if current else None
 
 
-def render_svg(created_at, today, current, total, longest):
+def current_streak_commits(streak_start, streak_end):
+    if not streak_start or not streak_end:
+        return 0
+    user = graphql(COMMIT_TOTAL_QUERY, streak_start, streak_end)
+    return int(user["contributionsCollection"]["totalCommitContributions"])
+
+
+def render_svg(created_at, today, current, total, longest, streak_commits):
     values = [
         ("CURRENT STREAK", current, "DAYS"),
         ("TOTAL CONTRIBUTIONS", total, "CONTRIBUTIONS"),
         ("LONGEST STREAK", longest, "DAYS"),
+        ("STREAK COMMITS", streak_commits, "COMMITS"),
     ]
-    centers = [255, 750, 1245]
+    centers = [195, 565, 935, 1305]
     panels = []
     for (label, value, unit), center in zip(values, centers):
         panels.append(
@@ -133,7 +152,7 @@ def render_svg(created_at, today, current, total, longest):
             f'<text x="{center}" y="326" text-anchor="middle" class="unit">{escape(unit)}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="480" viewBox="0 0 1500 480" role="img" aria-label="GitHub contribution statistics: current streak {current} days, total contributions {total}, longest streak {longest} days">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="480" viewBox="0 0 1500 480" role="img" aria-label="GitHub contribution statistics: current streak {current} days, total contributions {total}, longest streak {longest} days, and {streak_commits} commits during the current streak">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#9a8357"/>
@@ -150,9 +169,9 @@ def render_svg(created_at, today, current, total, longest):
     </filter>
     <style>
       .eyebrow {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 4px; }}
-      .label {{ fill: #8a744b; font-family: Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 2px; }}
-      .value {{ fill: #f5f0e6; font-family: Arial, sans-serif; font-size: 102px; font-weight: 700; }}
-      .unit {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 21px; letter-spacing: 2px; }}
+      .label {{ fill: #8a744b; font-family: Arial, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 1.4px; }}
+      .value {{ fill: #f5f0e6; font-family: Arial, sans-serif; font-size: 88px; font-weight: 700; }}
+      .unit {{ fill: #8f8a80; font-family: Arial, sans-serif; font-size: 18px; letter-spacing: 2px; }}
       .foot {{ fill: #777168; font-family: Arial, sans-serif; font-size: 16px; letter-spacing: 1px; }}
     </style>
   </defs>
@@ -161,8 +180,8 @@ def render_svg(created_at, today, current, total, longest):
   <rect x="52" y="48" width="7" height="25" rx="3.5" fill="url(#gold)" filter="url(#softGlow)"/>
   <text x="76" y="67" class="eyebrow">GITHUB CONTRIBUTION RECORD</text>
   <circle cx="1445" cy="59" r="5" fill="#8a744b"/>
-  <text x="1440" y="65" text-anchor="end" class="eyebrow">ALL-TIME</text>
-  <path d="M500 125 V365 M999 125 V365" stroke="#342b1d" stroke-width="1.5"/>
+  <text x="1428" y="65" text-anchor="end" class="eyebrow">ALL-TIME</text>
+  <path d="M380 125 V365 M750 125 V365 M1120 125 V365" stroke="#342b1d" stroke-width="1.5"/>
   <path d="M52 390 H1448" stroke="#342b1d" stroke-width="1.5"/>
   {''.join(panels)}
   <text x="52" y="440" class="foot">TRACKING SINCE {created_at.isoformat()}</text>
@@ -174,15 +193,16 @@ def render_svg(created_at, today, current, total, longest):
 
 def main():
     created_at, today, days = collect_history()
-    current, total, longest = calculate(days, today)
+    current, total, longest, streak_start, streak_end = calculate(days, today)
+    streak_commits = current_streak_commits(streak_start, streak_end)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
-        render_svg(created_at, today, current, total, longest),
+        render_svg(created_at, today, current, total, longest, streak_commits),
         encoding="utf-8",
     )
     print(
         f"Generated {OUTPUT}: current={current}, total={total}, "
-        f"longest={longest}, days={len(days)}"
+        f"longest={longest}, streak_commits={streak_commits}, days={len(days)}"
     )
 
 
