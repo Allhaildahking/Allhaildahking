@@ -35,8 +35,10 @@ I prefer learning by making things: testing ideas, solving real problems, and im
 ## GitHub activity
 
 <div align="center">
-  <img src="./profile/streak-stats.svg" width="100%" alt="GitHub contribution statistics: current streak, total contributions, and longest streak" />
+  <img src="./profile/streak-stats.svg" width="100%" alt="GitHub contribution statistics: current streak, total contributions, longest streak, and commits made during the current streak" />
 </div>
+
+The **Streak Commits** figure counts commits made during the current uninterrupted contribution streak. It resets to zero when that streak ends; it is not a lifetime commit total.
 
 ## What I work with
 
