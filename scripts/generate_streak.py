@@ -152,7 +152,7 @@ def render_svg(created_at, today, current, total, longest, streak_commits):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="520" viewBox="0 0 1500 520" role="img" aria-label="GitHub contribution statistics: current streak {current} days, total contributions {total}, longest streak {longest} days, and {streak_commits} commits during the current streak">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3988f7"/>
       <stop offset="50%" stop-color="#3988f7"/>
       <stop offset="100%" stop-color="#14243a"/>
@@ -167,24 +167,24 @@ def render_svg(created_at, today, current, total, longest, streak_commits):
     </filter>
     <style>
       .eyebrow {{ fill: #858c98; font-family: Arial, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 4px; }}
-      .label {{ fill: #a58b5a; font-family: Arial, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 1.4px; }}
+      .label {{ fill: #3988f7; font-family: Arial, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 1.4px; }}
       .value {{ fill: #e7e9ed; font-family: Arial, sans-serif; font-size: 96px; font-weight: 700; }}
       .unit {{ fill: #858c98; font-family: Arial, sans-serif; font-size: 19px; letter-spacing: 2px; }}
       .foot {{ fill: #5d6571; font-family: Arial, sans-serif; font-size: 17px; letter-spacing: 1px; }}
     </style>
   </defs>
   <rect x="1" y="1" width="1498" height="518" rx="26" fill="url(#panel)" stroke="#252a33" stroke-width="2"/>
-  <path d="M24 3 H1476" stroke="url(#gold)" stroke-width="4" opacity=".9"/>
-  <rect x="52" y="52" width="7" height="27" rx="3.5" fill="url(#gold)" filter="url(#softGlow)"/>
+  <path d="M24 3 H1476" stroke="url(#blue)" stroke-width="4" opacity=".9"/>
+  <rect x="52" y="52" width="7" height="27" rx="3.5" fill="url(#blue)" filter="url(#softGlow)"/>
   <text x="76" y="73" class="eyebrow">GITHUB CONTRIBUTION RECORD</text>
-  <circle cx="1445" cy="65" r="5" fill="#a58b5a"/>
+  <circle cx="1445" cy="65" r="5" fill="#3988f7"/>
   <text x="1428" y="71" text-anchor="end" class="eyebrow">ALL-TIME</text>
   <path d="M380 140 V395 M750 140 V395 M1120 140 V395" stroke="#252a33" stroke-width="1.5"/>
   <path d="M52 425 H1448" stroke="#252a33" stroke-width="1.5"/>
   {''.join(panels)}
   <text x="52" y="478" class="foot">TRACKING SINCE {created_at.isoformat()}</text>
   <text x="1448" y="478" text-anchor="end" class="foot">LAST UPDATED {today.isoformat()}</text>
-  <path d="M52 500 H230" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
+  <path d="M52 500 H230" stroke="url(#blue)" stroke-width="2" opacity=".8"/>
 </svg>
 '''
 
