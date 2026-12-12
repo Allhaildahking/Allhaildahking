@@ -153,9 +153,9 @@ def render_svg(created_at, today, current, total, longest, streak_commits):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="520" viewBox="0 0 1500 520" role="img" aria-label="GitHub contribution statistics: current streak {current} days, total contributions {total}, longest streak {longest} days, and {streak_commits} commits during the current streak">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b49a67"/>
-      <stop offset="50%" stop-color="#8A744B"/>
-      <stop offset="100%" stop-color="#342a1d"/>
+      <stop offset="0%" stop-color="#3988f7"/>
+      <stop offset="50%" stop-color="#3988f7"/>
+      <stop offset="100%" stop-color="#14243a"/>
     </linearGradient>
     <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#15181e"/>
