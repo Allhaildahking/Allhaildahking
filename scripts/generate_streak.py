@@ -128,10 +128,25 @@ def calculate(days, today):
 
 
 def current_streak_commits(streak_start, streak_end):
+    """Sum one-day commit totals to avoid unstable multi-day aggregate responses."""
     if not streak_start or not streak_end:
         return 0
-    user = graphql(COMMIT_TOTAL_QUERY, streak_start, streak_end)
-    return int(user["contributionsCollection"]["totalCommitContributions"])
+
+    daily_totals = []
+    cursor = streak_start
+    while cursor <= streak_end:
+        user = graphql(COMMIT_TOTAL_QUERY, cursor, cursor)
+        count = int(user["contributionsCollection"]["totalCommitContributions"])
+        daily_totals.append((cursor, count))
+        cursor += timedelta(days=1)
+
+    total = sum(count for _, count in daily_totals)
+    print(
+        "Streak commit audit: "
+        + ", ".join(f"{day.isoformat()}={count}" for day, count in daily_totals)
+        + f"; daily_sum={total}"
+    )
+    return total
 
 
 def render_svg(created_at, today, current, total, longest, streak_commits):
@@ -193,6 +208,8 @@ def main():
     created_at, today, days = collect_history()
     current, total, longest, streak_start, streak_end = calculate(days, today)
     streak_commits = current_streak_commits(streak_start, streak_end)
+    if streak_start and streak_end:
+        print(f"Streak date range: {streak_start.isoformat()} through {streak_end.isoformat()}")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
         render_svg(created_at, today, current, total, longest, streak_commits),
