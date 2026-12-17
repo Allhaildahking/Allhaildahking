@@ -1,0 +1,114 @@
+name: Update profile commit count
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *" # 08:00 Africa/Lagos
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-commit-count
+  cancel-in-progress: false
+
+jobs:
+  update-count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Count commits across tracked repositories
+        uses: actions/github-script@v7
+        env:
+          GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const repos = [
+              "lorelab", "Trade-Oracle", "supertrader", "mexc-trader",
+              "Abuja-Street", "savore-restaurant", "Thesis", "Gate-Trader",
+              "Ge-real-estate-site", "portfolio", "Allhaildahking",
+              "python-Learning-", "Back-tester", "deriv-trading-app",
+              "gtech-creative-media", "Ai-Council", "Oracle-Report-",
+              "BabelLive", "Youtubu-automation", "Forex-signal-bot-",
+              "Giant-Eagle-", "focus-toggle", "M.A.R.S", "Market-Radar-", "atlas"
+            ];
+            const login = "Allhaildahking";
+            const now = new Date();
+            const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+            const since = start.toISOString();
+            const until = now.toISOString();
+            const monthLabel = start.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+            const readOctokit = github.getOctokit(process.env.GH_READ_TOKEN || process.env.GITHUB_TOKEN);
+            const seen = new Set();
+            const byRepo = [];
+
+            for (const name of repos) {
+              const fullName = `${login}/${name}`;
+              const { data: metadata } = await readOctokit.rest.repos.get({ owner: login, repo: name });
+              const branch = metadata.default_branch;
+              let page = 1;
+              let repoCount = 0;
+
+              while (true) {
+                const { data } = await readOctokit.rest.repos.listCommits({
+                  owner: login, repo: name, sha: branch,
+                  since, until, per_page: 100, page
+                });
+                for (const item of data) {
+                  if (item.author?.login !== login) continue;
+                  const sha = item.sha;
+                  if (!seen.has(sha)) {
+                    seen.add(sha);
+                    repoCount++;
+                  }
+                }
+                if (data.length < 100) break;
+                page++;
+                if (page > 100) throw new Error(`Pagination safety limit reached for ${fullName}`);
+              }
+              byRepo.push({ name, count: repoCount });
+              core.info(`${fullName} (${branch}): ${repoCount}`);
+            }
+
+            const total = seen.size;
+            const breakdown = byRepo.filter(x => x.count > 0)
+              .sort((a, b) => b.count - a.count)
+              .map(x => `<li><code>${x.name}</code>: ${x.count}</li>`)
+              .join("\n") || "<li>No matching commits yet.</li>";
+            const markerStart = "<!-- COMMIT-COUNT:START -->";
+            const markerEnd = "<!-- COMMIT-COUNT:END -->";
+            const fs = require("fs");
+            const path = "README.md";
+            let content = fs.readFileSync(path, "utf8");
+            const replacement = `${markerStart}
+            <h2>${total.toLocaleString("en-US")}</h2>
+            <p><strong>${monthLabel} ${now.getUTCFullYear()} commits</strong></p>
+            <details>
+              <summary>Repository breakdown (${byRepo.filter(x => x.count > 0).length} active)</summary>
+              <ul>
+            ${breakdown}
+              </ul>
+            </details>
+            <sub>Updated ${now.toISOString().replace("T", " ").slice(0, 16)} UTC · 25 repositories · default branches · unique SHAs</sub>
+            ${markerEnd}`;
+            const startAt = content.indexOf(markerStart);
+            const endAt = content.indexOf(markerEnd);
+            if (startAt < 0 || endAt < startAt) throw new Error("Commit count markers missing from README");
+            content = content.slice(0, startAt) + replacement + content.slice(endAt + markerEnd.length);
+            fs.writeFileSync(path, content);
+            core.notice(`Updated profile count: ${total}`);
+
+      - name: Commit updated profile README
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Commit count has not changed; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: refresh monthly profile commit count"
+          git push
