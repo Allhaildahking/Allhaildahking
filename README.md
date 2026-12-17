@@ -40,6 +40,20 @@ I prefer learning by making things: testing ideas, solving real problems, and im
 
 The **Streak Commits** figure counts commits made during the current uninterrupted contribution streak. It resets to zero when that streak ends; it is not a lifetime commit total.
 
+### December 2026 commits
+
+<div align="center">
+
+<!-- COMMIT-COUNT:START -->
+**Updating commit count…**
+
+<sub>Across the 25 tracked repositories · default branches only · unique commit SHAs</sub>
+<!-- COMMIT-COUNT:END -->
+
+</div>
+
+The counter refreshes daily through GitHub Actions. It counts commits authored by **Allhaildahking** on each repository's default branch; feature-branch-only commits are excluded.
+
 ## What I work with
 
 <div align="center">
