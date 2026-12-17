@@ -41,7 +41,9 @@ jobs:
             const since = start.toISOString();
             const until = now.toISOString();
             const monthLabel = start.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
-            const readOctokit = github.getOctokit(process.env.GH_READ_TOKEN || process.env.GITHUB_TOKEN);
+            if (!process.env.GH_READ_TOKEN) throw new Error("Missing GH_READ_TOKEN secret. Add a fine-grained token with read-only access to the 25 tracked repositories.");
+            const { getOctokit } = require("@actions/github");
+            const readOctokit = getOctokit(process.env.GH_READ_TOKEN);
             const seen = new Set();
             const byRepo = [];
 
