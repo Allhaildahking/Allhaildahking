@@ -50,10 +50,6 @@ The **Streak Commits** figure counts commits made during the current uninterrupt
 <sub>Across the 25 tracked repositories · default branches only · unique commit SHAs</sub>
 <!-- COMMIT-COUNT:END -->
 
-</div>
-
-The counter refreshes daily through GitHub Actions. It counts commits authored by **Allhaildahking** on each repository's default branch; feature-branch-only commits are excluded.
-
 ## What I work with
 
 <div align="center">
